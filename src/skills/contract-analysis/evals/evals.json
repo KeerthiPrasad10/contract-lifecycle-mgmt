@@ -1,0 +1,154 @@
+{
+  "skill_name": "contract-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I've got a construction subcontract (MF/1 rev 6) for mechanical & electrical works, signed last month. Can you review it and flag the main risks? The contract value is about £115K, 204 day programme, and there's a 10% retention bond. I just want to know what I should be worried about.",
+      "expected_output": "Should identify contract as EXECUTED/signed, classify it as construction/M&E, flag the On Demand retention bond as a key risk (RED/HIGH), identify the contract form (MF/1), apply severity x likelihood scoring to each material clause, and produce a prioritised list of risks with redline suggestions for the top items. Should note that since it's already signed, redlines are for future amendment/renewal.",
+      "files": [],
+      "expectations": [
+        "Identifies the contract as EXECUTED or signed status",
+        "Identifies the contract type as construction or M&E subcontract",
+        "Identifies MF/1 as the contract form",
+        "Flags the retention bond as a significant risk item",
+        "Applies severity x likelihood scoring (numerical scores present)",
+        "Provides redline or amendment language for at least one risk item",
+        "Notes that the contract is already signed so redlines are for future amendment or renewal"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have 5 subcontracts in a folder and an Excel template with 65 line items that need to be assessed for each contract. Review each contract against the template, flag risks, and give me a score for each item. I want separate sheets per contract in the output Excel.",
+      "expected_output": "Should recognise this as a template-driven multi-contract review. Should map all 65 template items to each of the 5 contracts (325 total rows). Each row should have: detail from the contract, where in the contract, deviation (GREEN/YELLOW/RED), severity (1-5), likelihood (1-5), risk score, risk level, analysis, redline, priority, fallback. Should produce a RISK SUMMARY sheet with portfolio overview. Should include a strategic assessment covering which contracts are signed vs draft, where leverage exists, and top priority actions.",
+      "files": [],
+      "expectations": [
+        "Recognises this as a template-driven multi-contract review",
+        "Plans to produce 325 total rows (65 items x 5 contracts)",
+        "Output columns include deviation, severity, likelihood, risk score, and risk level",
+        "Plans separate sheets per contract plus a RISK SUMMARY sheet",
+        "Includes or plans a strategic assessment / portfolio overview"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We just received a framework agreement from Galliford Try that modifies the standard JCT SBCSub/D 2016. It adds a precedence clause putting their amendments above the standard conditions, includes pay-when-paid on insolvency, and has a 5-day termination notice. Can you do a full risk assessment and give me negotiation language to push back?",
+      "expected_output": "Should identify this as a framework modification to a standard form. Should compare the modifications against the base JCT form and explain what each change does to the risk balance. The triple-lock precedence, pay-when-paid, and 5-day termination should all score as RED/CRITICAL or RED/HIGH. Should provide specific redline language for each (e.g., restore 10-day termination, delete pay-when-paid clause, limit precedence override). Should provide fallback positions and negotiation priority tiers.",
+      "files": [],
+      "expectations": [
+        "Identifies JCT SBCSub/D 2016 as the base form",
+        "Flags the precedence clause as a significant risk",
+        "Flags pay-when-paid on insolvency as a significant risk",
+        "Flags 5-day termination notice as a significant risk",
+        "Scores at least one of the three flags as RED or CRITICAL (score 10+)",
+        "Provides specific redline language for at least two of the three issues",
+        "Provides fallback positions for negotiation"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We're a PE fund looking at acquiring a facilities management company. They have 12 maintenance contracts with an average 5-year term. The top 3 clients represent 68% of revenue. Two contracts have change-of-control clauses requiring client consent, and one of those is their largest client (35% of revenue). The maintenance contracts are mostly fixed-price with CPI escalation, but one contract (8% of revenue) is availability-based with service credits capped at 15% of monthly fees. Can you do a DD-level contract risk assessment and tell us what we should be worried about?",
+      "expected_output": "Should identify this as PE due diligence context. Should apply materiality framework and flag the 35% revenue contract with CoC as a BLOCKER. Should quantify revenue at risk from CoC triggers. Should flag concentration risk (68% in top 3). Should analyse the availability-based contract for service credit adequacy. Should produce a DD output structure: executive summary with go/conditional/no-go recommendation, financial exposure quantification, conditions precedent schedule (pre-close consents needed), and 30/60/90 day remediation plan. Should recommend W&I warranty language to cover CoC risk. Should read references/pe-due-diligence.md and references/maintenance-contracts.md.",
+      "files": [],
+      "expectations": [
+        "Identifies this as PE due diligence context",
+        "Reads or attempts to read references/pe-due-diligence.md",
+        "Reads or attempts to read references/maintenance-contracts.md",
+        "Flags the 35% revenue contract with CoC clause as a critical/blocker risk",
+        "Quantifies or references revenue at risk from CoC triggers (35% + second CoC contract)",
+        "Flags concentration risk in top 3 clients (68%)",
+        "Analyses the availability-based contract and its 15% service credit cap",
+        "Provides a go/conditional/no-go recommendation",
+        "Mentions conditions precedent or pre-close consents",
+        "Mentions W&I warranty or insurance coverage for CoC risk",
+        "Includes a remediation plan or post-completion action items"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Review this supply agreement for critical electronic components. It's a 3-year deal, sole source, with a minimum annual commitment of $2M. The supplier can increase prices by up to 8% annually with 30 days notice. There's no last-time-buy clause, no dual-source right, and the warranty starts at dispatch not delivery. The supplier is based in Taiwan and we have no sub-tier visibility. We're the buyer.",
+      "expected_output": "Should identify this as a procurement/supply contract review from the buyer's side. Should flag sole source + no dual-source right as RED/CRITICAL. Should flag unilateral 8% price increase as RED/HIGH. Should flag no last-time-buy as RED/HIGH. Should flag warranty from dispatch as YELLOW. Should flag no sub-tier visibility with Taiwan base as YELLOW/RED. Should produce specific redline language with fallback positions. Should reference procurement-contracts.md red flags.",
+      "files": [],
+      "expectations": [
+        "Identifies this as a procurement or supply contract from the buyer's perspective",
+        "Reads or attempts to read references/procurement-contracts.md",
+        "Flags sole source with no dual-source right as a high or critical risk",
+        "Flags unilateral 8% price increase as a significant risk",
+        "Flags no last-time-buy clause as a risk",
+        "Flags warranty starting at dispatch (not delivery) as a risk",
+        "Flags no sub-tier visibility and/or Taiwan supply chain as a risk",
+        "Provides severity x likelihood scores for at least 3 items",
+        "Provides redline language for at least 2 items",
+        "Provides fallback positions for at least 1 item"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Our PE fund is buying a mid-market industrial services company. The target has a mix of 45 contracts: 20 customer service agreements (maintenance), 15 supply contracts, 5 employment contracts for the management team, 3 property leases, and 2 equipment finance leases. Total revenue is £18M, EBITDA £3.2M, deal value ~£22M (6.9x). The seller has told us informally that 'most contracts don't have change of control clauses' but we haven't verified. Give me a DD contract review plan -- what should we look at first, how should we tier the work, and what are the top risks before we've even read a single contract?",
+      "expected_output": "Should produce a structured DD plan applying materiality framework. Should tier the 45 contracts. Should flag seller's informal CoC representation as untested. Should identify pre-read risks. Should reference pe-due-diligence.md.",
+      "files": [],
+      "expectations": [
+        "Identifies this as PE due diligence context",
+        "Reads or attempts to read references/pe-due-diligence.md",
+        "Applies a materiality framework or tiering system to the 45 contracts",
+        "Calculates or references materiality threshold based on EBITDA (e.g. >5% = £160K)",
+        "Flags the seller's informal CoC claim as unverified and a top priority to check",
+        "Identifies concentration risk in the customer service agreements",
+        "Flags management employment contracts as requiring attention (CoC bonuses, retention)",
+        "Flags property lease assignment/CoC risk",
+        "Proposes a structured workstream or timeline for the DD review",
+        "Recommends getting the contract inventory populated before deep-diving"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "We have a 10-year managed services contract for IT infrastructure with a large enterprise customer. It includes SLAs for 99.95% uptime, P1 response in 15 minutes, service credits capped at 10% of monthly fees as the sole and exclusive remedy, auto-renewal for 3-year periods with 12 months notice to cancel, benchmarking every 3 years, and step-in rights if we breach the SLA for 3 consecutive months. We're the service provider. Annual contract value is £1.2M. Should we be worried?",
+      "expected_output": "Should identify this as a maintenance/service contract from the provider side. Should flag 99.95% uptime as aggressive. Should analyse service credits as sole remedy. Should flag step-in rights. Should analyse benchmarking for price-down risk.",
+      "files": [],
+      "expectations": [
+        "Identifies this as a maintenance or managed services contract from the provider side",
+        "Reads or attempts to read references/maintenance-contracts.md",
+        "Flags 99.95% uptime SLA as an aggressive or challenging target",
+        "Analyses service credits capped at 10% as sole and exclusive remedy",
+        "Flags step-in rights triggered by 3 consecutive months of SLA breach",
+        "Analyses benchmarking clause for price-down or renegotiation risk",
+        "Provides severity x likelihood scores for at least 3 items",
+        "Considers the 12-month notice to cancel from the provider's perspective"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "We're acquiring a software company and the CTO has a service agreement with 3 months notice, no garden leave, no restrictive covenants, and his EMI options (4% of equity, worth roughly £880K at our deal price) fully vest on change of control with single-trigger acceleration. He also has a contractual bonus of £150K tied to the current financial year. Two other senior devs are on standard employment contracts with 1 month notice and no equity. The CTO built most of the core platform himself. What's the risk here?",
+      "expected_output": "Should identify CTO as extreme flight risk. Should flag single-trigger EMI acceleration. Should quantify total immediate cash exposure. Should flag CTO as sole builder. Should recommend new incentive plan.",
+      "files": [],
+      "expectations": [
+        "Identifies this as an employment/people contract review in DD or acquisition context",
+        "Reads or attempts to read references/employment-contracts.md",
+        "Flags the CTO as a flight risk due to short notice, no garden leave, no non-compete",
+        "Flags single-trigger EMI acceleration as a retention problem",
+        "Quantifies the financial exposure (£880K EMI + £150K bonus = approximately £1.03M)",
+        "Flags the CTO as sole builder of the core platform (key person dependency)",
+        "Flags the two senior devs with only 1-month notice as a secondary risk",
+        "Recommends new retention incentives or equity rollover",
+        "Recommends garden leave or non-compete negotiation pre-close"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "As part of our DD on a target company, I need you to review their main operating lease. It's a 15-year FRI lease on a 20,000 sq ft industrial unit, 8 years remaining, with upward-only rent reviews every 5 years (next review in 14 months). Current rent is £180K pa. The lease was contracted out of the 1954 Act. There's no break clause. Assignment requires landlord consent (not to be unreasonably withheld) but the lease deems a change of control as an assignment. The tenant has done significant fit-out (£400K) and there's a full reinstatement obligation. The seller's parent company has given a PCG. What should we be worried about?",
+      "expected_output": "Should identify as property lease in DD context. Should flag CoC as deemed assignment. Should flag upward-only rent review. Should flag no break clause. Should flag reinstatement obligation. Should flag PCG release/replacement.",
+      "files": [],
+      "expectations": [
+        "Identifies this as a property lease review in DD context",
+        "Reads or attempts to read references/property-leases.md",
+        "Flags change-of-control = deemed assignment as the primary risk (landlord consent needed)",
+        "Flags upward-only rent review in 14 months as a risk",
+        "Flags no break clause with 8 years remaining as a lock-in risk",
+        "Flags full reinstatement obligation (£400K+ dilapidations exposure)",
+        "Flags PCG from seller's parent needing release or replacement at completion",
+        "Flags 1954 Act exclusion (no statutory renewal right)",
+        "Provides severity x likelihood scores for at least 3 items",
+        "Quantifies or estimates financial exposure for at least one item"
+      ]
+    }
+  ]
+}
