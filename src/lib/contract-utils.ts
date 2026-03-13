@@ -36,6 +36,8 @@ export const TYPE_LABELS: Record<ContractType, string> = {
   purchase_order: "Purchase Order",
   license: "License Agreement",
   lease: "Lease",
+  construction: "Construction Contract",
+  warranty: "Warranty",
 };
 
 export const PRIORITY_VARIANTS: Record<Priority, StatusVariant> = {

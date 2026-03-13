@@ -18,7 +18,9 @@ export type ContractType =
   | "amendment"
   | "purchase_order"
   | "license"
-  | "lease";
+  | "lease"
+  | "construction"
+  | "warranty";
 
 export type Priority = "low" | "medium" | "high" | "critical";
 
@@ -38,6 +40,7 @@ export interface Contract {
   department: string;
   description: string;
   tags: string[];
+  documentUrl?: string;
 }
 
 export interface Approval {
